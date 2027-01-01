@@ -1,0 +1,7 @@
+PyYAML
+torch
+absl-py
+easydict
+opencv-python
+numpy
+tensorboard

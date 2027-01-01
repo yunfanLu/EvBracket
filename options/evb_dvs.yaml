@@ -1,0 +1,69 @@
+JOBS: 2
+TEST_ONLY: false
+LOG_INTERVAL: 10
+TRAIN_BATCH_SIZE: 1
+VAL_BATCH_SIZE: 1
+START_EPOCH: 0
+END_EPOCH: 20
+VAL_INTERVAL: 1
+MIX_PRECISION: false
+SKIP_ZERO_CONFIDENCE_BATCH: false
+EMA_DECAY: 0.999
+GRAD_CLIP:
+  ENABLED: true
+  MAX_NORM: 1.0
+RESUME:
+  PATH: null
+  TYPE: null
+  SET_EPOCH: true
+LAUNCHER: ParallelLaunch
+SEED: 9527
+DATA_SEED: 9527
+IS_CUDA: true
+OPTIMIZER:
+  NAME: AdamW
+  LR: 0.0002
+  WEIGHT_DECAY: 0.0005
+  LR_SCHEDULER: step_cosine
+  WARMUP_STEPS: 1000
+  MIN_LR: 0.000001
+LOSS:
+  - NAME: l1_charbonnier_loss
+    WEIGHT: 1
+    USE_CONFIDENCE: false
+  - NAME: evtone_raw_loss
+    WEIGHT: 0.1
+  - NAME: gradient_loss
+    WEIGHT: 0.1
+METRICS:
+  - NAME: PSNR
+  - NAME: PSNR-Linear_N
+  - NAME: SSIM
+  - NAME: Raw-Brightness-MAE
+  - NAME: Brightness-MAE
+DATASET:
+  NAME: see_everything_everytime_dataset
+  root: Dataset/EvB-DVS
+  in_frames: 3
+  scene_memory: true
+  history_mode: rgb_event_v3
+  history_steps: 24
+  baseline_centers: true
+  crop_h: 256
+  crop_w: 320
+  sample_step: 50
+  test_sample_step: 50
+  require_eligible: false
+  reference_only: false
+  event_representation_config:
+    type: interval_voxel
+    bins: 8
+    norm_mode: log1p
+    log_scale: 8.0
+MODEL:
+  NAME: EvBracket
+VISUALIZATION:
+  folder: ./vis
+  tag: EvBracket_EvB_DVS
+  intermediate_visualization: false
+  ONLY_VIS: false

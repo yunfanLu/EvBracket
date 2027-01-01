@@ -1,0 +1,74 @@
+JOBS: 2
+TEST_ONLY: false
+LOG_INTERVAL: 10
+TRAIN_BATCH_SIZE: 1
+VAL_BATCH_SIZE: 1
+START_EPOCH: 0
+END_EPOCH: 20
+VAL_INTERVAL: 1
+MIX_PRECISION: false
+SKIP_ZERO_CONFIDENCE_BATCH: false
+EMA_DECAY: 0.999
+GRAD_CLIP:
+  ENABLED: true
+  MAX_NORM: 1.0
+RESUME:
+  PATH: null
+  TYPE: null
+  SET_EPOCH: true
+LAUNCHER: ParallelLaunch
+SEED: 9527
+DATA_SEED: 9527
+IS_CUDA: true
+OPTIMIZER:
+  NAME: AdamW
+  LR: 0.0002
+  WEIGHT_DECAY: 0.0005
+  LR_SCHEDULER: step_cosine
+  WARMUP_STEPS: 1000
+  MIN_LR: 0.000001
+LOSS:
+  - NAME: l1_charbonnier_loss
+    WEIGHT: 1
+    USE_CONFIDENCE: false
+  - NAME: evtone_raw_loss
+    WEIGHT: 0.1
+  - NAME: gradient_loss
+    WEIGHT: 0.1
+METRICS:
+  - NAME: PSNR
+  - NAME: PSNR-Linear_N
+  - NAME: SSIM
+  - NAME: Raw-Brightness-MAE
+  - NAME: Brightness-MAE
+DATASET:
+  NAME: seeme_hvs
+  load_confidence: false
+  root: Dataset/EvB-HVS
+  train_groups: ["00", "01", "02", "04", "05", "06", "08", "09", "10", "12", "13", "14", "17", "18", "19", "21", "22", "23", "25", "27", "28", "30", "31", "32"]
+  val_groups: ["03", "07", "11", "16", "20", "24", "29", "33"]
+  exposures: [low, normal]
+  in_frames: 3
+  event_window_frames: 2
+  scene_memory: true
+  history_mode: rgb_event_v3
+  history_steps: 24
+  crop_h: 1024
+  crop_w: 1024
+  val_crop_h: 1024
+  val_crop_w: 1024
+  vis_crop_h: 2448
+  vis_crop_w: 3264
+  sample_step: 1
+  event_representation_config:
+    type: interval_voxel
+    bins: 8
+    norm_mode: log1p
+    log_scale: 8.0
+MODEL:
+  NAME: EvBracket
+VISUALIZATION:
+  folder: ./vis
+  tag: EvBracket_EvB_HVS
+  intermediate_visualization: false
+  ONLY_VIS: false
