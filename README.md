@@ -434,9 +434,8 @@ If you find this work useful, please cite the paper. Author list, venue, year, a
 ```bibtex
 @article{evbracket2026,
   title   = {Virtual Exposure Bracketing for Video via Events},
-  author  = {Authors to be updated upon publication},
-  journal = {To be updated upon publication},
-  year    = {2026}
+  author  = {Yunfan Lu, et.al},
+  year    = {2027}
 }
 ```
 
