@@ -1,6 +1,6 @@
 # EvBracket: Virtual Exposure Bracketing for Video via Events
 
-**Official PyTorch implementation of "Virtual Exposure Bracketing for Video via Events".**
+**Official PyTorch implementation of "Virtual Exposure Bracketing via Events".**
 
 EvBracket is an event-guided video reconstruction model that performs controllable **virtual exposure bracketing**: from an ordinary input video and the co-recorded event stream, it renders the same scene under a requested exposure level, including low-light enhancement and high-light suppression, without recapturing the scene.
 
@@ -426,19 +426,3 @@ These HVS results are pixelwise regional metrics on the 493 common full-resoluti
 | `Normal Over195`, regional mask `max_c I_normal > 195` | 217 of 244 | 32.04 | 0.9461 | 0.1005 |
 
 LPIPS is lower better. These full-resolution HVS numbers describe the final evaluation protocol; training-crop validation scores stored in the checkpoint are not interchangeable with them.
-
-## 8. Citation
-
-If you find this work useful, please cite the paper. Author list, venue, year, and the final bibliographic identifier will be updated here upon publication.
-
-```bibtex
-@article{evbracket2026,
-  title   = {Virtual Exposure Bracketing for Video via Events},
-  author  = {Yunfan Lu, et.al},
-  year    = {2027}
-}
-```
-
-## 9. Acknowledgements
-
-This implementation builds on the public SEE-600K event-video dataset and the event-vision tooling community. The EvB-HVS and synthesized EvB-DVS datasets are distributed by their respective public maintainers at the links listed in [Section 5](#5-datasets).
